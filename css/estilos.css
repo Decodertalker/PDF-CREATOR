@@ -1,0 +1,75 @@
+:root{color-scheme:light}
+body{margin:0}
+[hidden]{display:none!important}
+/* Layout: barra superior, lienzo central, panel de capas a la derecha (abajo en móvil) */
+:root{--bg:#f0f1f4;--panel:#ffffff;--line:#e3e5ec;--fg:#0d0f14;--muted:#3a3d4a;--acc:#e14016;--deep:#b8300f;--accfg:#fff;--sel:#fdeee9;--chk1:#fff;--chk2:#dfe1e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101218;--panel:#1c1e28;--line:#2e3148;--fg:#f2f3f8;--muted:#c2c5d6;--acc:#e14016;--deep:#b8300f;--accfg:#fff;--sel:#2a120b;--chk1:#3a3d4a;--chk2:#2e3148;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101218;--panel:#1c1e28;--line:#2e3148;--fg:#f2f3f8;--muted:#c2c5d6;--acc:#e14016;--deep:#b8300f;--accfg:#fff;--sel:#2a120b;--chk1:#3a3d4a;--chk2:#2e3148;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:13px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);overflow:hidden}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+h1{font-size:16px;margin-right:6px}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,input:not([type=range]):not([type=color]):not([type=checkbox]),textarea{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 9px;min-width:0}
+button{cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+button.on,button.pri{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+header,.bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:7px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;min-width:0;overflow:auto;display:flex;padding:24px;position:relative}
+#wrap{margin:auto;position:relative;flex:none;box-shadow:0 4px 24px #0004;background:repeating-conic-gradient(var(--chk2) 0 25%,var(--chk1) 0 50%) 0 0/16px 16px}
+#view,#over{display:block;width:100%;height:100%}
+#over{position:absolute;inset:0;touch-action:none;overflow:visible}
+aside{width:300px;flex:none;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:auto}
+aside section{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+#layers{list-style:none;margin:0;padding:0;max-height:38vh;overflow:auto;border:1px solid var(--line);border-radius:5px}
+#layers li{display:flex;gap:6px;align-items:center;padding:4px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+#layers li.sel{background:var(--sel)}
+#layers li.off .nm,#layers li.off canvas{opacity:.4}
+#layers li button{border:0;background:none;padding:2px 3px;width:22px;flex:none}
+#layers canvas{width:30px;height:30px;flex:none;border:1px solid var(--line);background:var(--chk2)}
+.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+label.f{display:flex;flex-direction:column;gap:3px;color:var(--muted);flex:1;min-width:70px;font-size:12px}
+label.f>*{color:var(--fg);width:100%}
+input[type=range]{accent-color:var(--acc)}
+input[type=color]{width:100%;height:30px;padding:0;border:0;background:none}
+.hint{color:var(--muted);margin:0}
+#status{padding:4px 16px;border-top:1px solid var(--line);background:var(--panel);color:var(--muted);font-variant-numeric:tabular-nums;display:flex;gap:14px;flex-wrap:wrap}
+#msg{color:var(--fg)}
+dialog{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;width:min(340px,92vw);padding:18px}
+dialog::backdrop{background:#0008}
+dialog form{display:flex;flex-direction:column;gap:12px;margin:0}
+.drag #stage{outline:3px dashed var(--acc);outline-offset:-10px}
+@media (max-width:760px){body{overflow:auto;height:auto;min-height:100%}html{height:auto}main{flex-direction:column;flex:none}#stage{height:55vh;padding:14px}aside{width:auto;border-left:0;border-top:1px solid var(--line);overflow:visible}}
+
+/* cabecera roja, esquinas redondeadas y animaciones de carga */
+header{background:linear-gradient(135deg,var(--acc),var(--deep));border:0;color:#fff;padding-block:10px}
+header button{background:#ffffff24;border-color:#ffffff40;color:#fff}
+header button.pri{background:#fff;border-color:#fff;color:#b8300f}
+header button:hover:not(:disabled){border-color:#fff}
+header .sep{background:#ffffff50}
+header :focus-visible{outline-color:#fff}
+button{border-radius:999px;padding-inline:13px}
+select,input:not([type=range]):not([type=color]):not([type=checkbox]),textarea{border-radius:10px}
+#layers{border-radius:12px}
+dialog{border-radius:18px}
+.overlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#e14016,#b8300f 75%);color:#fff;transition:opacity .25s}
+.overlay.out{opacity:0;pointer-events:none}
+.rings{position:relative;width:240px;height:240px;display:grid;place-items:center}
+.rings svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 6s linear infinite}
+.word{font:700 30px "Space Grotesk",system-ui,sans-serif;text-shadow:0 2px 12px #0006}
+.track{width:130px;height:3px;background:#fff4;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:#fff;transform-origin:left;animation:fill 1s ease-out both}
+.dots{display:flex;gap:16px}
+.dots i{width:18px;height:18px;border-radius:50%;background:#fff;animation:dot 1.3s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.16s}.dots i:nth-child(3){animation-delay:.32s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fill{from{transform:scaleX(0)}}
+@keyframes dot{0%,70%,100%{transform:scale(.8);opacity:.55}35%{transform:scale(1.35) translateY(-8px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.rings svg,.track i,.dots i{animation:none}}
