@@ -1,7 +1,5 @@
 :root{color-scheme:light}
 body{margin:0}
-[hidden]{display:none!important}
-/* Layout: barra superior, lienzo central, panel de capas a la derecha (abajo en móvil) */
 :root{--bg:#f0f1f4;--panel:#ffffff;--line:#e3e5ec;--fg:#0d0f14;--muted:#3a3d4a;--acc:#e14016;--deep:#b8300f;--accfg:#fff;--sel:#fdeee9;--chk1:#fff;--chk2:#dfe1e8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101218;--panel:#1c1e28;--line:#2e3148;--fg:#f2f3f8;--muted:#c2c5d6;--acc:#e14016;--deep:#b8300f;--accfg:#fff;--sel:#2a120b;--chk1:#3a3d4a;--chk2:#2e3148;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#101218;--panel:#1c1e28;--line:#2e3148;--fg:#f2f3f8;--muted:#c2c5d6;--acc:#e14016;--deep:#b8300f;--accfg:#fff;--sel:#2a120b;--chk1:#3a3d4a;--chk2:#2e3148;color-scheme:dark}
@@ -73,3 +71,10 @@ dialog{border-radius:18px}
 @keyframes fill{from{transform:scaleX(0)}}
 @keyframes dot{0%,70%,100%{transform:scale(.8);opacity:.55}35%{transform:scale(1.35) translateY(-8px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.rings svg,.track i,.dots i{animation:none}}
+
+#view{position:absolute;inset:0;width:100%;height:100%}
+#wrap{background:#fff;container-type:normal}
+#layer{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+#layers li canvas{width:auto;height:auto;max-width:42px;max-height:54px;background:#fff}
+.pad{width:100%;background:#fff;border:1px dashed var(--line);border-radius:10px;touch-action:none}
+[hidden]{display:none!important}

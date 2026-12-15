@@ -3,60 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Taller PSD</title>
-<meta name="description" content="Editor web de archivos PSD de Photoshop: visor, diseñador y convertidor. Permite abrir PSD o imágenes, editar capas, texto, recortar, redimensionar, rotar y exportar a PSD, PNG, JPG o WebP. Todo se procesa en el navegador.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Playfair+Display:wght@400;700&family=Bebas+Neue&family=Pacifico&display=swap">
+<title>Taller PDF</title>
+<meta name="description" content="Editor de PDF en el navegador: unir, dividir y ordenar páginas, corregir texto, firmar, resaltar y convertir a imágenes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-<div class="overlay" id="splash" aria-hidden="true"><div class="rings"><svg viewBox="0 0 240 240" fill="#fff" fill-opacity=".8"><circle cx="120" cy="120" r="112" fill="none" stroke="#fff" stroke-opacity=".4"/><circle cx="120" cy="120" r="92" fill="none" stroke="#fff" stroke-opacity=".4"/><circle cx="232.0" cy="120.0" r="3"/><circle cx="210.6" cy="185.8" r="3"/><circle cx="154.6" cy="226.5" r="3"/><circle cx="85.4" cy="226.5" r="3"/><circle cx="29.4" cy="185.8" r="3"/><circle cx="8.0" cy="120.0" r="3"/><circle cx="29.4" cy="54.2" r="3"/><circle cx="85.4" cy="13.5" r="3"/><circle cx="154.6" cy="13.5" r="3"/><circle cx="210.6" cy="54.2" r="3"/></svg><span class="word">Taller PSD</span></div><div class="track"><i></i></div></div>
+<div class="overlay" id="splash" aria-hidden="true"><div class="rings"><svg viewBox="0 0 240 240" fill="#fff" fill-opacity=".8"><circle cx="120" cy="120" r="112" fill="none" stroke="#fff" stroke-opacity=".4"/><circle cx="120" cy="120" r="92" fill="none" stroke="#fff" stroke-opacity=".4"/><circle cx="232.0" cy="120.0" r="3"/><circle cx="210.6" cy="185.8" r="3"/><circle cx="154.6" cy="226.5" r="3"/><circle cx="85.4" cy="226.5" r="3"/><circle cx="29.4" cy="185.8" r="3"/><circle cx="8.0" cy="120.0" r="3"/><circle cx="29.4" cy="54.2" r="3"/><circle cx="85.4" cy="13.5" r="3"/><circle cx="154.6" cy="13.5" r="3"/><circle cx="210.6" cy="54.2" r="3"/></svg><span class="word">Taller PDF</span></div><div class="track"><i></i></div></div>
 <div class="overlay" id="busy" role="status" hidden><div class="dots"><i></i><i></i><i></i></div><p id="busyText"></p></div>
 
 <header>
-  <h1>Taller PSD</h1>
-  <button id="bNew">Nuevo</button>
-  <button id="bOpen" class="pri">Abrir archivo</button>
+  <h1>Taller PDF</h1>
+  <button id="bOpen" class="pri">Abrir</button>
+  <button id="bMerge">Unir o agregar archivos</button>
   <span class="sep"></span>
-  <button id="bText">+ Texto</button>
-  <button id="bImg">+ Imagen</button>
-  <button id="bEmpty">+ Capa de color</button>
-  <span class="sep"></span>
-  <button id="bUndo" title="Deshacer (Ctrl+Z)">Deshacer</button>
-  <button id="bRedo" title="Rehacer (Ctrl+Y)">Rehacer</button>
+  <button id="bUndo">Deshacer</button>
+  <button id="bRedo">Rehacer</button>
   <span style="flex:1"></span>
   <button id="bExport" class="pri">Exportar</button>
 </header>
 <div class="bar">
-  <button id="tMove" class="on">Mover y transformar</button>
-  <button id="tCrop">Recortar</button>
-  <button id="bCropOk" class="pri" hidden>Aplicar recorte</button>
-  <button id="bSize">Tamaño de imagen</button>
-  <button id="bRot">Girar lienzo 90°</button>
+  <button data-tool="select">Mover</button>
+  <button data-tool="edit">Corregir texto</button>
+  <button data-tool="text">Texto</button>
+  <button id="bImg">Imagen</button>
+  <button id="bSign">Firma</button>
+  <button data-tool="hl">Resaltar</button>
+  <button data-tool="cover">Tapar</button>
+  <button data-tool="pen">Dibujar</button>
+  <input type="color" id="penColor" value="#10204a" aria-label="Color del lápiz" style="width:34px">
   <span class="sep"></span>
   <button id="bZo" aria-label="Alejar">−</button>
   <button id="bFit">Ajustar</button>
   <button id="bZi" aria-label="Acercar">+</button>
-  <button id="bOrig" hidden>Ver original</button>
 </div>
 <main>
-  <div id="stage"><div id="wrap"><canvas id="view"></canvas><canvas id="over" aria-label="Lienzo"></canvas></div></div>
+  <div id="stage"><div id="wrap"><canvas id="view"></canvas><svg id="layer" aria-label="Página"></svg></div></div>
   <aside>
     <section>
-      <h2>Capas</h2>
+      <h2>Páginas</h2>
       <ul id="layers"></ul>
-      <div class="row">
-        <button id="bUp">Subir</button><button id="bDown">Bajar</button><button id="bDup">Duplicar</button><button id="bDel">Eliminar</button>
-      </div>
+      <div class="row"><button id="bUp">Subir</button><button id="bDown">Bajar</button><button id="bRot">Girar</button><button id="bDup">Duplicar</button><button id="bBlank">En blanco</button><button id="bDel">Eliminar</button></div>
     </section>
     <section id="props"></section>
   </aside>
 </main>
 <div id="status"><span id="dim"></span><span id="msg" role="status"></span></div>
-
-<input type="file" id="fOpen" accept=".psd,.psb,image/png,image/jpeg,image/webp,image/gif" hidden>
+<input type="file" id="fDoc" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" multiple hidden>
 <input type="file" id="fImg" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog" id="dform"></form></dialog>
-<script src="vendor/ag-psd.js"></script>
+<script src="vendor/pdf.js"></script>
+<script src="vendor/pdf.worker.js"></script>
+<script src="vendor/pdf-lib.js"></script>
+<script src="vendor/jszip.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
